@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule Video Call | The Mad Colours</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="video-schedule.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="location.href='homepage.html'">
+    <h1>THE MAD COLOURS</h1>
+    <p>VIDEO SHOPPING</p>
+  </div>
+  <a href="homepage.html">← Back to Home</a>
+</header>
+
+<main class="schedule-page">
+
+  <section class="left-panel">
+    <span class="tag">Live Video Shopping</span>
+    <h2>Schedule Your <br><em>Video Call</em></h2>
+    <p>Book a personal styling session with Jyoti Raghav. First session is free for new customers.</p>
+
+    <div class="price-cards">
+      <div>
+        <span>First Session</span>
+        <h3>FREE</h3>
+        <p>For new customers</p>
+      </div>
+      <div>
+        <span>After First Session</span>
+        <h3>₹89</h3>
+        <p>Per 5 minutes</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-card">
+    <h2>Book Your Slot</h2>
+
+    <form id="scheduleForm">
+
+      <label>Select Date</label>
+     <div class="custom-date-wrapper">
+  <input type="text" id="date" placeholder="Select date" readonly required>
+  <button type="button" id="openCalendar">📅</button>
+</div>
+
+<div class="calendar-popup" id="calendarPopup">
+  <div class="calendar-head">
+    <button type="button" id="prevMonth">‹</button>
+    <h3 id="calendarMonth"></h3>
+    <button type="button" id="nextMonth">›</button>
+  </div>
+
+  <div class="calendar-week">
+    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+  </div>
+
+  <div class="calendar-days" id="calendarDays"></div>
+</div>
+
+      <label>Select Time</label>
+      <div class="time-grid">
+        <button type="button" class="time-btn">10:00 AM</button>
+        <button type="button" class="time-btn">11:00 AM</button>
+        <button type="button" class="time-btn">12:00 PM</button>
+        <button type="button" class="time-btn">03:00 PM</button>
+        <button type="button" class="time-btn">05:00 PM</button>
+        <button type="button" class="time-btn">07:00 PM</button>
+      </div>
+
+      <label>Session Duration</label>
+      <div class="duration-grid">
+        <button type="button" class="duration-btn active" data-price="89">5 Min<br><span>₹89</span></button>
+        <button type="button" class="duration-btn" data-price="178">10 Min<br><span>₹178</span></button>
+        <button type="button" class="duration-btn" data-price="267">15 Min<br><span>₹267</span></button>
+      </div>
+
+      <label>Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter phone number" required>
+
+      <div class="total-box">
+        <span>You will be charged</span>
+        <strong id="totalPrice">₹89</strong>
+      </div>
+
+      <button class="submit-btn" type="submit">Confirm Schedule →</button>
+
+    </form>
+  </section>
+
+</main>
+
+<div class="success-popup" id="successPopup">
+  <div>
+    <h2>Slot Booked ✅</h2>
+    <p id="bookingText"></p>
+    <button onclick="location.href='homepage.html'">Back to Home</button>
+  </div>
+</div>
+
+<script src="video-schedule.js"></script>
+</body>
+</html>

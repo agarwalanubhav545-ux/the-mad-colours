@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Women Collection | The Mad Colours</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="women.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo" onclick="location.href='homepage.html'">
+    <h1>THE MAD COLOURS</h1>
+    <p>THE COLOURS WITH MADNESS</p>
+  </div>
+
+  <nav class="nav-links">
+    <a href="newborn.html">New Borns</a>
+    <a href="boys.html">Boys</a>
+    <a href="girls.html">Girls</a>
+    <a class="active" href="women.html">Women</a>
+  </nav>
+
+  <div class="nav-actions">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Search women fashion...">
+    </div>
+
+    <button class="icon-btn">♡ <span id="wishlistCount">0</span></button>
+    <button class="icon-btn">🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+
+  <div class="hero-grid"></div>
+  <div class="gold-light"></div>
+  <div class="green-light"></div>
+
+  <div class="hero-content">
+    <span>Luxury Women Atelier</span>
+
+    <h2>
+      Fashion That <br>
+      Owns The Room
+    </h2>
+
+    <p>
+      Premium tops, jeans, suits and dresses designed for confidence,
+      elegance and bold luxury styling.
+    </p>
+
+    <div class="hero-buttons">
+      <button id="heroShopBtn">SHOP WOMEN</button>
+      <button id="openFilterHero" class="outline">FILTER STYLES</button>
+    </div>
+  </div>
+
+  <div class="hero-models">
+    <div class="model-card side left">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80">
+    </div>
+
+    <div class="model-card center">
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80">
+    </div>
+
+    <div class="model-card side right">
+      <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80">
+    </div>
+  </div>
+
+</section>
+
+<section class="luxury-strip">
+  <div>
+    <strong>Premium Fits</strong>
+    <p>Luxury silhouettes</p>
+  </div>
+
+  <div>
+    <strong>Soft Fabrics</strong>
+    <p>Comfort with elegance</p>
+  </div>
+
+  <div>
+    <strong>Designer Look</strong>
+    <p>Fashion house inspired</p>
+  </div>
+
+  <div>
+    <strong>Bold Identity</strong>
+    <p>For every mood</p>
+  </div>
+</section>
+
+<section class="topbar" id="productsTop">
+  <button id="openFilter">☰ Luxury Filters</button>
+
+  <div>
+    <span>Curated For Women</span>
+    <h2>Women Collection</h2>
+    <p><b id="productCount">0</b> products found</p>
+  </div>
+
+  <select id="sortSelect">
+    <option value="default">Recommended</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+    <option value="rating">Highest Rated</option>
+  </select>
+</section>
+
+<div class="filter-overlay" id="filterOverlay"></div>
+
+<aside class="filter-drawer" id="filterDrawer">
+
+  <div class="filter-head">
+    <div>
+      <span>Luxury Control</span>
+      <h3>Filters</h3>
+    </div>
+
+    <button id="closeFilter">×</button>
+  </div>
+
+  <div class="filter-box">
+    <h4>Categories</h4>
+    <label><input type="checkbox" value="Tops" class="filter-category"> Tops</label>
+    <label><input type="checkbox" value="Jeans" class="filter-category"> Jeans</label>
+    <label><input type="checkbox" value="Suits" class="filter-category"> Suits</label>
+    <label><input type="checkbox" value="Dresses" class="filter-category"> Dresses</label>
+  </div>
+
+  <div class="filter-box">
+    <h4>Size</h4>
+    <label><input type="checkbox" value="S" class="filter-size"> Small</label>
+    <label><input type="checkbox" value="M" class="filter-size"> Medium</label>
+    <label><input type="checkbox" value="L" class="filter-size"> Large</label>
+    <label><input type="checkbox" value="XL" class="filter-size"> XL</label>
+  </div>
+
+  <div class="filter-actions">
+    <button id="clearFilters">Clear</button>
+    <button id="applyFilters">Apply</button>
+  </div>
+
+</aside>
+
+<section class="products-section">
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<script src="women.js"></script>
+
+</body>
+</html>

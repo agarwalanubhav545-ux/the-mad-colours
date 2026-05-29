@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Product Details | The Mad Colours</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="homepage.css">
+<link rel="stylesheet" href="product-details.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <h1>THE MAD COLOURS</h1>
+    <p>THE COLOURS WITH MADNESS</p>
+  </div>
+
+  <nav class="nav-links">
+    <a href="homepage.html">Home</a>
+    <a href="#">New Borns</a>
+    <a href="#">Girls</a>
+    <a href="#">Cord Sets</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-btn" onclick="location.href='homepage.html'">🏠</button>
+  </div>
+</header>
+
+<main class="details-page">
+
+  <section class="details-card">
+
+    <div class="product-preview">
+      <div id="detailImage" class="detail-image"></div>
+    </div>
+
+    <div class="product-details">
+
+      <span class="tag">Premium Kids Fashion</span>
+
+      <h1 id="detailName">Product Name</h1>
+
+      <p id="detailPrice" class="price">₹0</p>
+
+      <p class="description">
+        Soft, stylish and comfortable clothing designed for kids and girls.
+        Perfect for daily wear, outings and colourful moments.
+      </p>
+
+      <div class="size-box">
+        <h4>Select Size</h4>
+
+        <div class="sizes">
+          <button>1-2Y</button>
+          <button>3-5Y</button>
+          <button>6-8Y</button>
+          <button>9-13Y</button>
+          <button>Big Girls</button>
+        </div>
+      </div>
+
+      <div class="quantity-box">
+        <h4>Quantity</h4>
+
+        <div class="qty-control">
+          <button id="minusBtn">−</button>
+          <span id="qtyText">1</span>
+          <button id="plusBtn">+</button>
+        </div>
+      </div>
+
+      <div class="details-actions">
+        <button id="addCartBtn">ADD TO CART</button>
+        <button id="wishBtn" class="outline">♡ WISHLIST</button>
+      </div>
+
+      <button class="back-btn" onclick="location.href='homepage.html'">
+        ← Back to Homepage
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script src="product-details.js"></script>
+
+</body>
+</html>

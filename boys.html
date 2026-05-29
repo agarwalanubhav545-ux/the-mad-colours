@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Boys Collection | The Mad Colours</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="boys.css" />
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <div class="logo" onclick="location.href='homepage.html'">
+    <h1>THE MAD COLOURS</h1>
+    <p>THE COLOURS WITH MADNESS</p>
+  </div>
+
+  <nav class="nav-links">
+    <a href="newborn.html">New Borns</a>
+    <a class="active" href="boys.html">Boys</a>
+     <a href="girls.html">Girls</a>
+    <a href="women.html">Women</a>
+    <a href="#">Cord Sets</a>
+  </nav>
+
+  <div class="nav-actions">
+
+    <div class="search-pill">
+      <span>⌕</span>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search boys styles..."
+      >
+    </div>
+
+    <button class="icon-btn">
+      ♡ <b id="wishlistCount">0</b>
+    </button>
+
+    <button class="icon-btn">
+      🛒 <b id="cartCount">0</b>
+    </button>
+
+  </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="boys-hero">
+
+  <div class="hero-bg-card one"></div>
+  <div class="hero-bg-card two"></div>
+
+  <div class="hero-left">
+
+    <span class="eyebrow">
+      Boys Premium Collection
+    </span>
+
+    <h2>
+      Street Smart Styles
+      For Growing Champs
+    </h2>
+
+    <p>
+      Explore boys clothing from
+      1 to 13 years — joggers,
+      t-shirts, hoodies,
+      denim, co-ord sets
+      and premium daily wear.
+    </p>
+
+    <div class="hero-actions">
+
+      <button id="heroShopBtn">
+        SHOP BOYS
+      </button>
+
+      <button
+        class="outline"
+        id="openFilterHero"
+      >
+        FILTER STYLES
+      </button>
+
+    </div>
+
+    <div class="hero-mini-stats">
+
+      <div>
+        <strong>1-13Y</strong>
+        <span>Age Range</span>
+      </div>
+
+      <div>
+        <strong>80+</strong>
+        <span>Styles</span>
+      </div>
+
+      <div>
+        <strong>4.8★</strong>
+        <span>Rating</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="hero-right">
+
+    <div class="feature-card big">
+
+      <span>New Drop</span>
+
+      <h3>
+        Urban Boys Edit
+      </h3>
+
+      <p>
+        Comfort fits • Premium fabric •
+        Trendy colours
+      </p>
+
+    </div>
+
+    <div class="floating-chip chip-one">
+      Soft Cotton
+    </div>
+
+    <div class="floating-chip chip-two">
+      Denim Ready
+    </div>
+
+    <div class="floating-chip chip-three">
+      Play Friendly
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TRUST -->
+
+<section class="trust-strip">
+
+  <div>
+    <span>🚚</span>
+    <strong>Free Shipping</strong>
+    <p>Above ₹999</p>
+  </div>
+
+  <div>
+    <span>🏅</span>
+    <strong>Premium Fabric</strong>
+    <p>Soft and safe</p>
+  </div>
+
+  <div>
+    <span>🔒</span>
+    <strong>Secure Checkout</strong>
+    <p>100% protected</p>
+  </div>
+
+  <div>
+    <span>↩</span>
+    <strong>Easy Returns</strong>
+    <p>Simple exchange</p>
+  </div>
+
+</section>
+
+<!-- TOOLBAR -->
+
+<section
+  class="collection-toolbar"
+  id="productsTop"
+>
+
+  <button
+    class="filter-open-btn"
+    id="openFilter"
+  >
+    ☰ Filter Menu
+  </button>
+
+  <div class="toolbar-title">
+
+    <span>
+      Curated For Boys
+    </span>
+
+    <h2>
+      Boys Collection
+    </h2>
+
+    <p>
+      <b id="productCount">
+        0
+      </b>
+      products found
+    </p>
+
+  </div>
+
+  <select id="sortSelect">
+
+    <option value="default">
+      Recommended
+    </option>
+
+    <option value="low">
+      Price: Low to High
+    </option>
+
+    <option value="high">
+      Price: High to Low
+    </option>
+
+    <option value="rating">
+      Highest Rated
+    </option>
+
+  </select>
+
+</section>
+
+<!-- FILTER OVERLAY -->
+
+<div
+  class="filter-overlay"
+  id="filterOverlay"
+></div>
+
+<!-- FILTER DRAWER -->
+
+<aside
+  class="filter-drawer"
+  id="filterDrawer"
+>
+
+  <div class="filter-head">
+
+    <div>
+      <span>
+        Style Control
+      </span>
+      <link rel="stylesheet" href="boys.css">
+
+      <h3>
+        Filters
+      </h3>
+    </div>
+
+    <button id="closeFilter">
+      ×
+    </button>
+
+  </div>
+
+  <!-- CATEGORY -->
+
+  <div class="filter-box">
+
+    <h4>Categories</h4>
+
+    <label>
+      <input
+        type="checkbox"
+        value="T-Shirts"
+        class="filter-category"
+      >
+      T-Shirts
+    </label>
+
+    <label>
+      <input
+        type="checkbox"
+        value="Jeans"
+        class="filter-category"
+      >
+      Jeans
+    </label>
+
+    <label>
+      <input
+        type="checkbox"
+        value="Joggers"
+        class="filter-category"
+      >
+      Joggers
+    </label>
+
+    <label>
+      <input
+        type="checkbox"
+        value="Hoodies"
+        class="filter-category"
+      >
+      Hoodies
+    </label>
+
+    <label>
+      <input
+        type="checkbox"
+        value="Co-ord Set"
+        class="filter-category"
+      >
+      Co-ord Set
+    </label>
+
+  </div>
+
+  <!-- SIZE -->
+
+  <div class="filter-box">
+
+    <h4>Age / Size</h4>
+
+    <label>
+      <input
+        type="checkbox"
+        value="1-3Y"
+        class="filter-size"
+      >
+      1-3 Years
+    </label>
+
+    <label>
+      <input
+        type="checkbox"
+        value="4-6Y"
+        class="filter-size"
+      >
+      4-6 Years
+    </label>
+
+    <label>
+      <input
+        type="checkbox"
+        value="7-9Y"
+        class="filter-size"
+      >
+      7-9 Years
+    </label>
+
+    <label>
+      <input
+        type="checkbox"
+        value="10-13Y"
+        class="filter-size"
+      >
+      10-13 Years
+    </label>
+
+  </div>
+
+  <!-- PRICE -->
+
+  <div class="filter-box">
+
+    <h4>Price</h4>
+
+    <label>
+      <input
+        type="radio"
+        name="price"
+        value="799"
+      >
+      Under ₹799
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="price"
+        value="1299"
+      >
+      Under ₹1299
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="price"
+        value="1999"
+      >
+      Under ₹1999
+    </label>
+
+  </div>
+
+  <div class="filter-actions">
+
+    <button id="clearFilters">
+      Clear
+    </button>
+
+    <button id="applyFilters">
+      Apply
+    </button>
+
+  </div>
+
+</aside>
+
+<!-- PRODUCTS -->
+
+<section class="products-section">
+
+  <div
+    class="product-grid"
+    id="productGrid"
+  ></div>
+
+</section>
+
+<script src="boys.js"></script>
+
+</body>
+</html>

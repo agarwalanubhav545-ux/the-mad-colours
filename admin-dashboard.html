@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | The Mad Colours</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-dashboard-body">
+
+<!-- SIDEBAR -->
+
+<aside class="admin-sidebar">
+
+  <div class="sidebar-logo">
+    <h1>TMC</h1>
+    <p>ADMIN PANEL</p>
+  </div>
+
+  <nav class="admin-menu">
+
+    <a href="#" class="active">📊 Dashboard</a>
+    <a href="admin-products.html">📦 Products</a>
+    <a href="#">🛒 Orders</a>
+    <a href="#">🎥 Video Bookings</a>
+    <a href="#">👥 Customers</a>
+    <a href="#">📷 Instagram</a>
+    <a href="#">⚙ Settings</a>
+
+  </nav>
+
+  <button id="adminLogoutBtn" class="logout-btn">
+    Logout →
+  </button>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="admin-main">
+
+  <div class="dashboard-top">
+
+    <div>
+      <span>Welcome Back 👋</span>
+      <h2>The Mad Colours Dashboard</h2>
+    </div>
+
+    <div class="admin-profile">
+      <div class="profile-circle">
+        J
+      </div>
+
+      <div>
+        <strong>Jyoti Raghav</strong>
+        <p>Super Admin</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATS -->
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <span>Total Orders</span>
+      <h3>324</h3>
+      <p>+12 today</p>
+    </div>
+
+    <div class="stat-card">
+      <span>Total Revenue</span>
+      <h3>₹42,800</h3>
+      <p>+₹3,200 this week</p>
+    </div>
+
+    <div class="stat-card">
+      <span>Video Bookings</span>
+      <h3>29</h3>
+      <p>7 pending</p>
+    </div>
+
+    <div class="stat-card">
+      <span>Customers</span>
+      <h3>20K+</h3>
+      <p>Growing daily</p>
+    </div>
+
+  </section>
+
+  <!-- TABLES -->
+
+  <section class="dashboard-grid">
+
+    <div class="dashboard-card">
+
+      <div class="card-head">
+        <h3>Recent Orders</h3>
+        <button>View All</button>
+      </div>
+
+      <table>
+
+        <tr>
+          <th>Name</th>
+          <th>Product</th>
+          <th>Status</th>
+        </tr>
+
+        <tr>
+          <td>Priya</td>
+          <td>Girls Top</td>
+          <td><span class="status shipped">Shipped</span></td>
+        </tr>
+
+        <tr>
+          <td>Neha</td>
+          <td>Women Dress</td>
+          <td><span class="status pending">Pending</span></td>
+        </tr>
+
+        <tr>
+          <td>Rohan</td>
+          <td>Boys Shirt</td>
+          <td><span class="status delivered">Delivered</span></td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <div class="dashboard-card">
+
+      <div class="card-head">
+        <h3>Video Bookings</h3>
+      </div>
+
+      <div class="booking-card">
+        <strong>Priya Sharma</strong>
+        <p>Today • 5:00 PM</p>
+        <span>Paid</span>
+      </div>
+
+      <div class="booking-card">
+        <strong>Anjali Verma</strong>
+        <p>Tomorrow • 3:00 PM</p>
+        <span>Pending</span>
+      </div>
+
+      <div class="booking-card">
+        <strong>Ritika</strong>
+        <p>Tomorrow • 6:00 PM</p>
+        <span>Paid</span>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Preferences</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .pref-error{
+      color:red;
+      font-size:8px;
+      margin-top:4px;
+      margin-bottom:8px;
+      line-height:1;
+    }
+
+    .choice.active,
+    .size.active{
+      border-color:#caa15a;
+      background:#fff2d2;
+      color:#000;
+      font-weight:600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="main">
+
+    <div class="logo">
+      <h1>THE MAD COLOURS</h1>
+      <p>THE COLOURS WITH MADNESS</p>
+    </div>
+
+    <div class="card">
+
+      <div class="top">
+        <div class="circle"></div>
+
+        <div>
+          <h2>Your Preferences</h2>
+          <p>Step 3 of 3 — Personalize your experience</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab">Personal Info</div>
+        <div class="tab">Security</div>
+        <div class="tab active">Preferences</div>
+      </div>
+
+      <div class="content">
+
+        <div class="section-title">Your style preferences</div>
+
+        <div class="section-sub">
+          Help us personalize your shopping experience
+        </div>
+
+        <label>Preferred Style</label>
+
+        <div class="option-row">
+          <button type="button" class="choice">Ethnic & Traditional</button>
+          <button type="button" class="choice">Contemporary Fusion</button>
+          <button type="button" class="choice">Western</button>
+          <button type="button" class="choice">Casual Wear</button>
+          <button type="button" class="choice">Formal</button>
+          <button type="button" class="choice">Festive & Bridal</button>
+        </div>
+
+        <p id="styleError" class="pref-error"></p>
+
+        <label>Clothing Size</label>
+
+        <div class="size-row">
+          <button type="button" class="size">XS</button>
+          <button type="button" class="size">S</button>
+          <button type="button" class="size">M</button>
+          <button type="button" class="size">L</button>
+          <button type="button" class="size">XL</button>
+          <button type="button" class="size">XXL</button>
+        </div>
+
+        <p id="sizeError" class="pref-error"></p>
+
+        <div class="form-group">
+          <label>Delivery City</label>
+          <input id="city" type="text" placeholder="Gurugram">
+          <p id="cityError" class="pref-error"></p>
+        </div>
+
+        <label>Notifications</label>
+
+        <div class="check-box">
+          <input id="newArrivals" type="checkbox" checked>
+          <div>
+            <h4>New arrivals & drops</h4>
+            <p>Be the first to know about new collections</p>
+          </div>
+        </div>
+
+        <div class="check-box">
+          <input id="offers" type="checkbox" checked>
+          <div>
+            <h4>Exclusive offers & discounts</h4>
+            <p>Membership deals and flash sales</p>
+          </div>
+        </div>
+
+        <div class="check-box">
+          <input id="whatsappUpdates" type="checkbox">
+          <div>
+            <h4>Order updates via WhatsApp</h4>
+            <p>Shipping and delivery notifications</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn" onclick="createAccount()">
+          CREATE MY ACCOUNT
+        </button>
+
+       
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const styleButtons = document.querySelectorAll(".choice");
+    const sizeButtons = document.querySelectorAll(".size");
+
+    const styleError = document.getElementById("styleError");
+    const sizeError = document.getElementById("sizeError");
+    const cityError = document.getElementById("cityError");
+
+    styleButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        styleButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        styleError.innerText = "";
+      });
+    });
+
+    sizeButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        sizeButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        sizeError.innerText = "";
+      });
+    });
+
+    document.getElementById("city").addEventListener("input", () => {
+      cityError.innerText = "";
+    });
+
+    async function createAccount(){
+      const selectedStyle = document.querySelector(".choice.active");
+      const selectedSize = document.querySelector(".size.active");
+      const city = document.getElementById("city").value.trim();
+
+      let valid = true;
+
+      styleError.innerText = "";
+      sizeError.innerText = "";
+      cityError.innerText = "";
+
+      if(!selectedStyle){
+        styleError.innerText = "Required";
+        valid = false;
+      }
+
+      if(!selectedSize){
+        sizeError.innerText = "Required";
+        valid = false;
+      }
+
+      if(city === ""){
+        cityError.innerText = "Required";
+        valid = false;
+      }
+
+      if(!valid){
+        return;
+      }
+
+      const userData = JSON.parse(localStorage.getItem("madColoursUser")) || {};
+
+      userData.style = selectedStyle.innerText;
+      userData.size = selectedSize.innerText;
+      userData.city = city;
+
+      userData.notifications = {
+        newArrivals: document.getElementById("newArrivals").checked,
+        offers: document.getElementById("offers").checked,
+        whatsappUpdates: document.getElementById("whatsappUpdates").checked
+      };
+
+      const response = await fetch("http://localhost:5000/signup", {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body: JSON.stringify(userData)
+      });
+
+      const data = await response.json();
+
+      alert(data.message);
+
+      if(data.success){
+        localStorage.removeItem("madColoursUser");
+        location.href = "success.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

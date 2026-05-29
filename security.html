@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Security</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.password-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px 20px;
+  margin-top:10px;
+  margin-bottom:14px;
+}
+
+.password-rule{
+  font-size:8px;
+  color:#9f9288;
+  margin:0;
+  line-height:1.2;
+}
+
+.security-error{
+  color:red;
+  font-size:8px;
+  margin-top:4px;
+  line-height:1;
+}
+
+.password-box{
+  position:relative;
+}
+
+.password-box input{
+  padding-right:45px;
+}
+
+.eye-icon{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:14px;
+  color:#8c8178;
+  user-select:none;
+}
+
+input:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <div class="logo">
+    <h1>THE MAD COLOURS</h1>
+    <p>THE COLOURS WITH MADNESS</p>
+  </div>
+
+  <div class="card">
+
+    <div class="top">
+      <div class="circle"></div>
+
+      <div>
+        <h2>Security Setup</h2>
+        <p>Step 2 of 3 — Keep your account safe</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab">PERSONAL INFO</div>
+      <div class="tab active">SECURITY</div>
+      <div class="tab">PREFERENCES</div>
+    </div>
+
+    <div class="content">
+
+      <div class="section-title">Create a strong password</div>
+
+      <div class="section-sub">
+        Must be at least 8 characters long
+      </div>
+
+      <div class="form-group">
+        <label>PASSWORD</label>
+
+        <div class="password-box">
+          <input
+            id="password"
+            type="password"
+            placeholder="Create password"
+          >
+
+          <span
+            id="eyeIcon"
+            class="eye-icon"
+            onclick="togglePassword()"
+          >👁</span>
+        </div>
+
+        <p id="passwordError" class="security-error"></p>
+      </div>
+
+      <div class="password-grid">
+
+        <p id="lengthRule" class="password-rule">
+          ✖ At least 8 characters
+        </p>
+
+        <p id="uppercaseRule" class="password-rule">
+          ✖ One uppercase letter
+        </p>
+
+        <p id="numberRule" class="password-rule">
+          ✖ One number
+        </p>
+
+        <p id="specialRule" class="password-rule">
+          ✖ One special character
+        </p>
+
+      </div>
+
+      <div class="form-group">
+        <label>CONFIRM PASSWORD</label>
+
+        <div class="password-box">
+          <input
+            id="confirmPassword"
+            type="password"
+            placeholder="Re-enter password"
+            disabled
+          >
+
+          <span
+            id="confirmEyeIcon"
+            class="eye-icon"
+            onclick="toggleConfirmPassword()"
+          >👁</span>
+        </div>
+
+        <p id="confirmPasswordError" class="security-error"></p>
+      </div>
+
+      <button
+        type="button"
+        class="btn"
+        onclick="saveSecurityInfo()"
+      >
+        CONTINUE →
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+
+const passwordError = document.getElementById("passwordError");
+const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+const lengthRule = document.getElementById("lengthRule");
+const uppercaseRule = document.getElementById("uppercaseRule");
+const numberRule = document.getElementById("numberRule");
+const specialRule = document.getElementById("specialRule");
+
+function setRule(rule, condition, text){
+  if(condition){
+    rule.innerHTML = "✔ " + text;
+    rule.style.color = "#0f9d58";
+  }else{
+    rule.innerHTML = "✖ " + text;
+    rule.style.color = "#9f9288";
+  }
+}
+
+passwordInput.addEventListener("input", function(){
+  const password = passwordInput.value;
+
+  passwordError.innerText = "";
+
+  if(password.trim() !== ""){
+    confirmPasswordInput.disabled = false;
+  }else{
+    confirmPasswordInput.disabled = true;
+    confirmPasswordInput.value = "";
+    confirmPasswordError.innerText = "";
+  }
+
+  setRule(lengthRule, password.length >= 8, "At least 8 characters");
+  setRule(uppercaseRule, /[A-Z]/.test(password), "One uppercase letter");
+  setRule(numberRule, /[0-9]/.test(password), "One number");
+  setRule(specialRule, /[!@#$%^&*]/.test(password), "One special character");
+});
+
+confirmPasswordInput.addEventListener("input", function(){
+  confirmPasswordError.innerText = "";
+
+  if(
+    confirmPasswordInput.value !== "" &&
+    confirmPasswordInput.value !== passwordInput.value
+  ){
+    confirmPasswordError.innerText = "Password not matched";
+  }
+});
+
+function togglePassword(){
+  if(passwordInput.type === "password"){
+    passwordInput.type = "text";
+    eyeIcon.innerHTML = "🙈";
+  }else{
+    passwordInput.type = "password";
+    eyeIcon.innerHTML = "👁";
+  }
+}
+
+function toggleConfirmPassword(){
+  if(confirmPasswordInput.disabled) return;
+
+  if(confirmPasswordInput.type === "password"){
+    confirmPasswordInput.type = "text";
+    confirmEyeIcon.innerHTML = "🙈";
+  }else{
+    confirmPasswordInput.type = "password";
+    confirmEyeIcon.innerHTML = "👁";
+  }
+}
+
+function saveSecurityInfo(){
+
+  const password = passwordInput.value;
+  const confirmPassword = confirmPasswordInput.value;
+
+  passwordError.innerText = "";
+  confirmPasswordError.innerText = "";
+
+  let valid = true;
+
+  if(password.trim() === ""){
+    passwordError.innerText = "Required";
+    valid = false;
+  }
+
+  if(confirmPassword.trim() === ""){
+    confirmPasswordError.innerText = "Required";
+    valid = false;
+  }
+
+  if(!valid){
+    return;
+  }
+
+  if(
+    password.length < 8 ||
+    !/[A-Z]/.test(password) ||
+    !/[0-9]/.test(password) ||
+    !/[!@#$%^&*]/.test(password)
+  ){
+    passwordError.innerText = "Weak password";
+    return;
+  }
+
+  if(password !== confirmPassword){
+    confirmPasswordError.innerText = "Password not matched";
+    return;
+  }
+
+  const userData =
+  JSON.parse(localStorage.getItem("madColoursUser")) || {};
+
+  userData.password = password;
+
+  localStorage.setItem(
+    "madColoursUser",
+    JSON.stringify(userData)
+  );
+
+  location.href = "preferences.html";
+}
+</script>
+
+</body>
+</html>

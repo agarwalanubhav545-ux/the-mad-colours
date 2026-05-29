@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mad Colours - Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.page-layout{
+  animation:pageFade 0.8s ease forwards;
+}
+
+.sales-card{
+  animation:slideLeft 0.9s ease forwards;
+}
+
+.login-box{
+  animation:popUp 0.9s ease forwards;
+}
+
+.review-card{
+  animation:slideRight 0.9s ease forwards;
+}
+
+.joined-card{
+  animation:slideLeft 1.05s ease forwards;
+}
+
+@keyframes pageFade{
+  from{
+    opacity:0;
+  }
+  to{
+    opacity:1;
+  }
+}
+
+@keyframes slideLeft{
+  from{
+    opacity:0;
+    transform:translateX(-40px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+@keyframes slideRight{
+  from{
+    opacity:0;
+    transform:translateX(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+@keyframes popUp{
+  from{
+    opacity:0;
+    transform:translateY(25px) scale(0.96);
+  }
+  to{
+    opacity:1;
+    transform:translateY(-16px) scale(1);
+  }
+}
+.bg-fashion{
+  opacity:0.08;
+  filter:blur(2px);
+}
+
+.bg-left{
+  left:390px;
+  bottom:35px;
+  background-image:
+  linear-gradient(rgba(18,4,5,.25), rgba(18,4,5,.75)),
+  url("https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80");
+}
+
+.bg-right{
+  right:390px;
+  top:35px;
+  background-image:
+  linear-gradient(rgba(18,4,5,.25), rgba(18,4,5,.75)),
+  url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80");
+}
+
+.gold-glow{
+  position:fixed;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  background:rgba(212,168,95,.18);
+  filter:blur(70px);
+  z-index:-2;
+}
+
+.glow-one{
+  left:8%;
+  top:18%;
+}
+
+.glow-two{
+  right:8%;
+  bottom:12%;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:#120405;
+  background-image:
+  radial-gradient(circle at top left, rgba(212,168,95,.22), transparent 28%),
+  radial-gradient(circle at bottom right, rgba(100,20,24,.45), transparent 34%),
+  radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:auto, auto, 18px 18px;
+  font-family:'Montserrat',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:22px 0 28px;
+}
+
+.page-layout{
+  width:96%;
+  max-width:1450px;
+  height:auto;
+  min-height:92vh;
+
+  display:grid;
+  grid-template-columns:340px 450px 340px;
+
+  gap:44px;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:18px 0;
+}
+
+.left-stack{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.side-card{
+  background:#f5f3f1;
+  border:1px solid rgba(212,168,95,.3);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:0 18px 45px rgba(0,0,0,.38);
+}
+
+.sales-card{
+  height:auto;
+  min-height:430px;
+}
+
+.joined-card{
+  height:auto;
+  min-height:175px;
+  padding:18px 22px;
+}
+
+.review-card{
+  height:90%;
+  align-self:center;
+  padding:24px;
+}
+
+h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  color:#250405;
+}
+
+.sub{
+  font-size:11px;
+  color:#8a7d74;
+  margin:5px 0 13px;
+}
+
+.sales-amount{
+  font-size:30px;
+  font-weight:700;
+  color:#250405;
+}
+
+.growth{
+  color:#0f9d58;
+  font-size:11px;
+  font-weight:600;
+  margin:6px 0 14px;
+}
+
+.graph-box{
+  height:165px;
+  display:flex;
+  align-items:flex-end;
+  gap:11px;
+  padding:16px 16px 8px;
+  background:#fff;
+  border-radius:16px;
+  border:1px solid #e5d9cf;
+}
+.graph-box span{
+  flex:1;
+  border-radius:12px 12px 4px 4px;
+  background:linear-gradient(180deg,#d4a85f,#7b4b16);
+}
+
+.months{
+  display:flex;
+  justify-content:space-between;
+  margin-top:4px;
+  font-size:9px;
+  color:#8a7d74;
+}
+.joined-card h3{
+  font-size:24px;
+}
+
+.joined-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:8px;
+}
+
+.joined-number{
+  font-size:31px;
+  font-weight:700;
+  color:#250405;
+}
+
+.joined-pill{
+  padding:7px 11px;
+  background:#fff;
+  border:1px solid #e5d9cf;
+  border-radius:999px;
+  color:#0f9d58;
+  font-size:10px;
+  font-weight:700;
+}
+
+.avatar-row{
+  display:flex;
+  margin-top:11px;
+}
+
+.avatar{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#d4a85f,#7b4b16);
+  border:2px solid #f5f3f1;
+  margin-left:-6px;
+}
+
+.avatar:first-child{margin-left:0;}
+
+.login-box{
+  background:#f5f3f1;
+  border:1px solid rgba(212,168,95,.4);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 25px 75px rgba(0,0,0,.55);
+
+  transform:translateY(-16px);
+}
+
+.login-top{
+  height:96px;
+  background:
+  linear-gradient(rgba(37,4,5,.55),rgba(37,4,5,.88)),
+  url("https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.logo h1{
+  color:#d4a85f;
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  letter-spacing:3px;
+}
+
+.logo p{
+  color:#c9afa1;
+  font-size:8px;
+  letter-spacing:3px;
+  margin-top:5px;
+}
+
+.login-content{
+  padding:21px 42px 20px;
+}
+
+.login-tab{
+  display:inline-block;
+  color:#250405;
+  border-bottom:2px solid #caa15a;
+  padding-bottom:6px;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:14px;
+}
+
+.login-content h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  color:#250405;
+}
+
+.subtitle{
+  font-size:11px;
+  color:#9b8f87;
+  margin:6px 0 15px;
+}
+
+.form-group{margin-bottom:10px;}
+
+label{
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:6px;
+  color:#6f6259;
+  text-transform:uppercase;
+  font-weight:600;
+}
+
+input{
+  width:100%;
+  padding:11px;
+  border:1px solid #ddd3cb;
+  background:#fff;
+  font-size:12px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#caa15a;
+  box-shadow:0 0 0 3px rgba(202,161,90,.12);
+}
+
+.login-error{
+  color:red;
+  font-size:8px;
+  margin-top:3px;
+}
+
+.forgot{
+  display:block;
+  text-align:right;
+  font-size:10px;
+  color:#b5853d;
+  text-decoration:none;
+  margin-top:5px;
+}
+
+.btn{
+  width:100%;
+  padding:13px;
+  border:none;
+  background:linear-gradient(135deg,#d6b56f,#b9822d);
+  color:#000;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:7px;
+}
+
+.create-account{
+  text-align:center;
+  margin-top:9px;
+  font-size:11px;
+  color:#7f7169;
+}
+
+.create-account a{
+  color:#8b4fc9;
+  text-decoration:underline;
+}
+
+.divider{
+  text-align:center;
+  margin:13px 0 11px;
+  position:relative;
+  color:#b5aaa1;
+  font-size:10px;
+}
+
+.divider::before,
+.divider::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:35%;
+  height:1px;
+  background:#ddd;
+}
+
+.divider::before{left:0;}
+.divider::after{right:0;}
+
+.google-btn{
+  width:100%;
+  height:43px;
+  border:1.5px solid #bdbdbd;
+  border-radius:999px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  cursor:pointer;
+  color:#3c4043;
+  font-size:13px;
+  font-weight:600;
+  font-family:Arial,sans-serif;
+}
+
+.google-icon{
+  width:21px;
+  height:21px;
+}
+
+.footer{
+  text-align:center;
+  margin-top:10px;
+  font-size:10px;
+  color:#9b8f87;
+}
+
+.footer a{
+  color:#c79f4e;
+  text-decoration:none;
+}
+
+.review-slider{
+  height:calc(100% - 68px);
+  overflow:hidden;
+  margin-top:16px;
+  padding-bottom:10px;
+}
+
+.review-track{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  animation:moveReviews 15s linear infinite;
+}
+
+.review-item{
+  background:#fff;
+  border:1px solid #e5d9cf;
+  border-radius:14px;
+  padding:13px;
+}
+
+.review-item p{
+  font-size:11px;
+  line-height:1.55;
+  color:#6f6259;
+}
+
+.review-item h4{
+  margin-top:9px;
+  color:#c79f4e;
+  font-size:12px;
+}
+
+@keyframes moveReviews{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-50%);}
+}
+
+@media(max-width:1050px){
+  body{
+    height:auto;
+    min-height:100vh;
+    overflow-y:auto;
+    padding:24px 0;
+  }
+
+  .page-layout{
+    height:auto;
+    grid-template-columns:1fr;
+    width:430px;
+  }
+
+  .left-stack,
+  .sales-card,
+  .joined-card,
+  .review-card{
+    height:auto;
+  }
+
+  .review-slider{
+  height:530px;
+  overflow:hidden;
+  margin-top:14px;
+}}
+
+  .login-box{
+    transform:none;
+  }
+
+</style>
+</head>
+
+<body>
+  <div class="bg-fashion bg-left"></div>
+<div class="bg-fashion bg-right"></div>
+<div class="gold-glow glow-one"></div>
+<div class="gold-glow glow-two"></div>
+
+<div class="page-layout">
+
+  <div class="left-stack">
+
+    <div class="side-card sales-card">
+      <h3>Sales Overview</h3>
+      <p class="sub">Monthly fashion performance</p>
+
+      <div class="sales-amount">₹4.8L</div>
+      <div class="growth">+32% growth this month</div>
+
+      <div class="graph-box">
+        <span style="height:38%"></span>
+        <span style="height:56%"></span>
+        <span style="height:44%"></span>
+        <span style="height:72%"></span>
+        <span style="height:64%"></span>
+        <span style="height:90%"></span>
+      </div>
+
+      <div class="months">
+        <span>Jan</span><span>Feb</span><span>Mar</span>
+        <span>Apr</span><span>May</span><span>Jun</span>
+      </div>
+    </div>
+
+    <div class="side-card joined-card">
+      <h3>Customers Joined</h3>
+      <p class="sub">This month community growth</p>
+
+      <div class="joined-row">
+        <div class="joined-number">1,284</div>
+        <div class="joined-pill">+18%</div>
+      </div>
+
+      <div class="avatar-row">
+        <div class="avatar"></div>
+        <div class="avatar"></div>
+        <div class="avatar"></div>
+        <div class="avatar"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="login-box">
+
+    <div class="login-top">
+      <div class="logo">
+        <h1>THE MAD COLOURS</h1>
+        <p>THE COLOURS WITH MADNESS</p>
+      </div>
+    </div>
+
+    <div class="login-content">
+
+      <div class="login-tab">SIGN IN</div>
+
+      <h2>Welcome back</h2>
+      <p class="subtitle">Sign in to your The Mad Colours account</p>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com">
+        <p id="emailError" class="login-error"></p>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="••••">
+        <p id="passwordError" class="login-error"></p>
+        <a href="forgot-password.html" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="button" class="btn" onclick="loginUser()">SIGN IN</button>
+
+      
+
+      <div class="divider">or continue with</div>
+
+      <button id="googleBtn" class="google-btn" type="button">
+        <svg class="google-icon" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Sign in with Google</span>
+      </button>
+
+      <div class="footer">
+        New to The Mad Colours?
+        <a href="create-account.html">Create an account</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="side-card review-card">
+    <h3>Customer Reviews</h3>
+    <p class="sub">Loved by our fashion family</p>
+
+    <div class="review-slider">
+      <div class="review-track">
+
+        <div class="review-item">
+          <p>“Premium quality and amazing colours. The festive collection feels luxury.”</p>
+          <h4>— Priya S.</h4>
+        </div>
+
+        <div class="review-item">
+          <p>“Perfect fit, classy design and very smooth shopping experience.”</p>
+          <h4>— Rohan M.</h4>
+        </div>
+
+        <div class="review-item">
+          <p>“The designs are bold but elegant. Loved the modern ethnic vibe.”</p>
+          <h4>— Aisha K.</h4>
+        </div>
+
+        <div class="review-item">
+          <p>“Packaging, colours, and fabric quality all feel premium.”</p>
+          <h4>— Karan V.</h4>
+        </div>
+
+        <div class="review-item">
+          <p>“Premium quality and amazing colours. The festive collection feels luxury.”</p>
+          <h4>— Priya S.</h4>
+        </div>
+
+        <div class="review-item">
+          <p>“Perfect fit, classy design and very smooth shopping experience.”</p>
+          <h4>— Rohan M.</h4>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+async function loginUser(){
+  const emailInput=document.getElementById("loginEmail");
+  const passwordInput=document.getElementById("loginPassword");
+  const emailError=document.getElementById("emailError");
+  const passwordError=document.getElementById("passwordError");
+
+  const email=emailInput.value.trim();
+  const password=passwordInput.value.trim();
+
+  emailError.innerText="";
+  passwordError.innerText="";
+  emailInput.style.borderColor="#ddd3cb";
+  passwordInput.style.borderColor="#ddd3cb";
+
+  let valid=true;
+
+  if(email===""){
+    emailError.innerText="Required";
+    emailInput.style.borderColor="red";
+    valid=false;
+  }
+
+  if(password===""){
+    passwordError.innerText="Required";
+    passwordInput.style.borderColor="red";
+    valid=false;
+  }
+
+  if(!valid)return;
+
+  const response=await fetch("http://localhost:5000/login",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email,password})
+  });
+
+  const data=await response.json();
+
+  if(data.success){
+    window.location.href="homepage.html";
+    return;
+  }
+
+  if(data.message==="User not found"){
+    emailError.innerText="Email doesn't exist";
+    emailInput.style.borderColor="red";
+    return;
+  }
+
+  if(data.message==="Wrong password"){
+    passwordError.innerText="Wrong password";
+    passwordInput.style.borderColor="red";
+    return;
+  }
+
+  passwordError.innerText=data.message;
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyAmyo6j3lcfS3l9icJo5YOrpeWxlsz47fo",
+  authDomain:"the-mad-colours.firebaseapp.com",
+  projectId:"the-mad-colours",
+  storageBucket:"the-mad-colours.firebasestorage.app",
+  messagingSenderId:"116722317231",
+  appId:"1:116722317231:web:37b6ba61c21070660b615a"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
+
+document.getElementById("googleBtn").addEventListener("click",async()=>{
+  try{
+    const result=await signInWithPopup(auth,provider);
+    const user=result.user;
+
+    localStorage.setItem("madColoursGoogleUser",JSON.stringify({
+      name:user.displayName,
+      email:user.email,
+      photo:user.photoURL
+    }));
+
+    window.location.href="homepage.html";
+  }catch(error){
+    console.log(error);
+    document.getElementById("passwordError").innerText="Google Login Failed";
+  }
+});
+</script>
+
+</body>
+</html>

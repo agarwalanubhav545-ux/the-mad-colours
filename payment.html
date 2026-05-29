@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | The Mad Colours</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="payment.css">
+</head>
+
+<body>
+
+<header class="pay-header">
+  <div class="brand" onclick="location.href='homepage.html'">
+    <h1>THE MAD COLOURS</h1>
+    <p>Secure Video Shopping Payment</p>
+  </div>
+
+  <a href="video-schedule.html">← Back to Schedule</a>
+</header>
+
+<main class="payment-page">
+
+  <section class="summary-card">
+    <span>Booking Summary</span>
+    <h2>Video Call With<br>Jyoti Raghav</h2>
+
+    <div class="summary-list">
+      <p><b>Name:</b> <span id="userName">Customer</span></p>
+      <p><b>Date:</b> <span id="bookingDate">--</span></p>
+      <p><b>Time:</b> <span id="bookingTime">--</span></p>
+      <p><b>Duration:</b> <span id="bookingDuration">5 Min</span></p>
+    </div>
+
+    <div class="note-box">
+      Google Meet link will be sent to your WhatsApp number 2 hours before the session.
+    </div>
+
+    <div class="warning-box">
+      Only 5 minutes late entry is allowed. After that booking may be cancelled.
+    </div>
+  </section>
+
+  <section class="payment-card">
+    <span>Secure Payment</span>
+    <h2>Complete Your Payment</h2>
+
+    <div class="qr-box">
+      <img src="WhatsApp Image 2026-05-28 at 11.57.48 PM.jpeg" alt="Payment QR">
+    </div>
+
+    <p class="scan-text">Scan QR with any UPI app</p>
+
+    <div class="amount-box">
+      <span>Amount To Pay</span>
+      <strong id="amountPay">₹89</strong>
+    </div>
+
+    <button id="verifyPaymentBtn">
+      Verify Payment & Secure Booking →
+    </button>
+
+    <p class="secure-text">🔒 Secure payment verification demo. Razorpay will be connected later.</p>
+  </section>
+
+</main>
+
+<script src="payment.js"></script>
+</body>
+</html>

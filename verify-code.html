@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Code</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:#120405;
+  background-image:radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size:18px 18px;
+  font-family:'Montserrat',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.main{width:420px;max-width:94%;}
+
+.logo{text-align:center;margin-bottom:10px;}
+
+.logo h1{
+  color:#d4a85f;
+  font-size:28px;
+  letter-spacing:3px;
+  font-family:'Cormorant Garamond',serif;
+}
+
+.logo p{
+  color:#8a7267;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:4px;
+}
+
+.card{
+  background:#f5f3f1;
+  overflow:hidden;
+  border-radius:2px;
+}
+
+.top{
+  background:#250405;
+  color:white;
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.circle{
+  width:38px;
+  height:38px;
+  border:2px solid #caa15a;
+  border-radius:50%;
+}
+
+.top h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+}
+
+.top p{
+  font-size:11px;
+  color:#cfc0b7;
+}
+
+.content{
+  padding:30px 28px 24px;
+}
+
+.content h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  font-size:12px;
+  color:#9a8e86;
+  line-height:20px;
+  margin-bottom:12px;
+}
+
+.sent-to{
+  color:#c79f4e;
+  font-size:11px;
+  margin-bottom:16px;
+}
+
+.otp-container{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.otp-input{
+  width:42px;
+  height:46px;
+  border:1px solid #ddd3cb;
+  background:#faf8f7;
+  text-align:center;
+  font-size:18px;
+  outline:none;
+}
+
+.otp-input:focus{
+  border-color:#caa15a;
+}
+
+.timer{
+  text-align:center;
+  font-size:11px;
+  color:#9a8e86;
+  margin-bottom:18px;
+}
+
+#resendBtn{
+  display:none;
+  color:#c79f4e;
+  cursor:pointer;
+}
+
+.btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  background:#d0ad67;
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.back{
+  text-align:center;
+  margin-top:18px;
+}
+
+.back a{
+  color:#caa15a;
+  text-decoration:none;
+  font-size:12px;
+}
+
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  background:#ddd;
+  border-radius:50%;
+}
+
+.dot.active{
+  width:22px;
+  border-radius:20px;
+  background:#caa15a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <div class="logo">
+    <h1>THE MAD COLOURS</h1>
+    <p>THE COLOURS WITH MADNESS</p>
+  </div>
+
+  <div class="card">
+
+    <div class="top">
+      <div class="circle"></div>
+      <div>
+        <h2>Verify Code</h2>
+        <p>Enter the OTP sent to you</p>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <h3>Enter verification code</h3>
+
+      <p class="subtitle">
+        A 6-digit code has been sent. Please enter it below.
+      </p>
+
+      <p id="sentText" class="sent-to"></p>
+
+      <div class="otp-container">
+        <input maxlength="1" class="otp-input">
+        <input maxlength="1" class="otp-input">
+        <input maxlength="1" class="otp-input">
+        <input maxlength="1" class="otp-input">
+        <input maxlength="1" class="otp-input">
+        <input maxlength="1" class="otp-input">
+      </div>
+
+      <div class="timer">
+        <span id="timerText">Resend code in <span id="timer">30</span>s</span>
+        <span id="resendBtn">Resend</span>
+      </div>
+
+      <button class="btn" onclick="verifyOTP()">
+        VERIFY →
+      </button>
+
+      <div class="back">
+        <a href="forgot-password.html">← Back</a>
+      </div>
+
+      <div class="dots">
+        <div class="dot"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const resetUser = JSON.parse(localStorage.getItem("resetUser")) || {};
+const sentText = document.getElementById("sentText");
+
+if(resetUser.email && resetUser.email.trim() !== ""){
+  sentText.innerText = "OTP has been sent to your email";
+}else{
+  sentText.innerText = "OTP has been sent to your phone number";
+}
+
+const errorMsg = document.createElement("p");
+errorMsg.style.color = "red";
+errorMsg.style.fontSize = "8px";
+errorMsg.style.textAlign = "center";
+errorMsg.style.marginBottom = "10px";
+document.querySelector(".otp-container").after(errorMsg);
+
+const otpInputs = document.querySelectorAll(".otp-input");
+
+otpInputs.forEach((input,index)=>{
+  input.addEventListener("input",()=>{
+    input.value = input.value.replace(/[^0-9]/g,"");
+
+    if(input.value.length === 1 && index < otpInputs.length - 1){
+      otpInputs[index + 1].focus();
+    }
+
+    const otp = [...otpInputs].map(i => i.value).join("");
+
+    if(otp.length === 6){
+      verifyOTP();
+    }
+  });
+});
+
+let seconds = 30;
+let timerInterval;
+
+const timer = document.getElementById("timer");
+const timerText = document.getElementById("timerText");
+const resendBtn = document.getElementById("resendBtn");
+
+function startTimer(){
+  seconds = 30;
+  timer.innerText = seconds;
+  timerText.style.display = "inline";
+  resendBtn.style.display = "none";
+
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(()=>{
+    seconds--;
+    timer.innerText = seconds;
+
+    if(seconds <= 0){
+      clearInterval(timerInterval);
+      timerText.style.display = "none";
+      resendBtn.style.display = "inline";
+    }
+  },1000);
+}
+
+startTimer();
+
+resendBtn.addEventListener("click", async ()=>{
+
+  const resetUser =
+  JSON.parse(
+    localStorage.getItem(
+      "resetUser"
+    )
+  );
+
+  try{
+
+    const response =
+    await fetch(
+      "http://localhost:5000/resend-otp",
+    {
+      method:"POST",
+
+      headers:{
+        "Content-Type":
+        "application/json"
+      },
+
+      body:JSON.stringify({
+        email:
+        resetUser.email
+      })
+    });
+
+    const data =
+    await response.json();
+
+    if(data.success){
+
+      otpInputs.forEach(
+        input=>{
+          input.value="";
+        }
+      );
+
+      otpInputs[0].focus();
+
+      errorMsg.innerText="";
+
+      startTimer();
+    }
+
+  }catch(error){
+
+    console.log(error);
+
+    errorMsg.innerText =
+    "Failed to resend OTP";
+  }
+
+});
+
+async function verifyOTP(){
+
+  const otp = [...otpInputs].map(input => input.value).join("");
+
+  if(otp.length !== 6){
+    errorMsg.innerText = "Enter complete OTP";
+    return;
+  }
+
+  const response = await fetch("http://localhost:5000/verify-otp", {
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      email:resetUser.email,
+      phone:resetUser.phone,
+      otp:otp
+    })
+  });
+
+  const data = await response.json();
+
+  if(data.success){
+    location.href = "new-password.html";
+  }else{
+    errorMsg.innerText = "Incorrect OTP";
+    otpInputs.forEach(input => input.value = "");
+    otpInputs[0].focus();
+  }
+}
+</script>
+
+</body>
+</html>

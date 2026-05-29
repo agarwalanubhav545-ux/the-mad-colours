@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>New Borns | The Mad Colours</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="newborn.css">
+</head>
+
+<body>
+    <div class="gold-orb one"></div>
+<div class="gold-orb two"></div>
+
+<header class="navbar">
+  <div class="logo" onclick="location.href='homepage.html'">
+    <h1>THE MAD COLOURS</h1>
+    <p>THE COLOURS WITH MADNESS</p>
+  </div>
+
+  <nav class="nav-links">
+  <a class="active" href="newborn.html">New Borns</a>
+  <a href="boys.html">Boys</a>
+   <a href="girls.html">Girls</a>
+  <a href="women.html">Women</a>
+  <a href="#">Cord Sets</a>
+</nav>
+
+  <div class="nav-actions">
+    <input id="searchInput" type="text" placeholder="Search newborn styles...">
+    <button>♡ <span id="wishlistCount">0</span></button>
+    <button>🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="category-hero">
+  <span>Premium New Born Collection</span>
+  <h2>Soft, Safe & Stylish For Little Ones</h2>
+  <p>Explore newborn rompers, clothing sets, soft cotton wear and cute daily essentials.</p>
+</section>
+
+<section class="topbar">
+  <button id="openFilter">☰ Filters</button>
+
+  <div>
+    <h2>New Borns</h2>
+    <p><span id="productCount">0</span> styles found</p>
+  </div>
+
+  <select id="sortSelect">
+    <option value="default">Recommended</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+    <option value="rating">Highest Rated</option>
+  </select>
+</section>
+
+<div class="filter-overlay" id="filterOverlay"></div>
+
+<aside class="filter-drawer" id="filterDrawer">
+  <div class="filter-head">
+    <div>
+      <span>Shop Smarter</span>
+      <h3>Filters</h3>
+    </div>
+
+    <button id="closeFilter">×</button>
+  </div>
+
+  <div class="filter-box">
+    <h4>Categories</h4>
+    <label><input type="checkbox" value="Rompers" class="filter-category"> Rompers</label>
+    <label><input type="checkbox" value="Clothing Set" class="filter-category"> Clothing Set</label>
+    <label><input type="checkbox" value="Tshirts" class="filter-category"> T-shirts</label>
+    <label><input type="checkbox" value="Shorts" class="filter-category"> Shorts</label>
+    <label><input type="checkbox" value="Sweatshirts" class="filter-category"> Sweatshirts</label>
+  </div>
+
+  <div class="filter-box">
+    <h4>Size</h4>
+    <label><input type="checkbox" value="0-3M" class="filter-size"> 0-3 Months</label>
+    <label><input type="checkbox" value="3-6M" class="filter-size"> 3-6 Months</label>
+    <label><input type="checkbox" value="6-12M" class="filter-size"> 6-12 Months</label>
+    <label><input type="checkbox" value="12-18M" class="filter-size"> 12-18 Months</label>
+  </div>
+
+  <div class="filter-box">
+    <h4>Price</h4>
+    <label><input type="radio" name="price" value="999"> Under ₹999</label>
+    <label><input type="radio" name="price" value="1499"> Under ₹1499</label>
+    <label><input type="radio" name="price" value="1999"> Under ₹1999</label>
+  </div>
+
+  <div class="filter-actions">
+    <button id="clearFilters">Clear</button>
+    <button id="applyFilters">Apply</button>
+  </div>
+</aside>
+
+<section class="products-section">
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<script src="newborn.js"></script>
+</body>
+</html>
