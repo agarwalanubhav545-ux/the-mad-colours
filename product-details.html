@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Product Details | The Mad Colours</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="homepage.css">
 <link rel="stylesheet" href="product-details.css">
@@ -15,16 +14,17 @@
 <body>
 
 <header class="navbar">
-  <div class="logo">
+  <div class="logo" onclick="location.href='homepage.html'">
     <h1>THE MAD COLOURS</h1>
     <p>THE COLOURS WITH MADNESS</p>
   </div>
 
   <nav class="nav-links">
     <a href="homepage.html">Home</a>
-    <a href="#">New Borns</a>
-    <a href="#">Girls</a>
-    <a href="#">Cord Sets</a>
+    <a href="newborn.html">New Borns</a>
+    <a href="boys.html">Boys</a>
+    <a href="girls.html">Girls</a>
+    <a href="women.html">Women</a>
   </nav>
 
   <div class="nav-actions">
@@ -32,65 +32,142 @@
   </div>
 </header>
 
-<main class="details-page">
+<main class="product-page">
 
-  <section class="details-card">
+  <button class="back-btn" onclick="history.back()">← Back to Shopping</button>
+<div class="breadcrumb">
+  Home <span>›</span> Collection <span>›</span> <b id="breadcrumbName">Product</b>
+</div>
+  <section class="product-main-card">
 
-    <div class="product-preview">
-      <div id="detailImage" class="detail-image"></div>
+    <div class="product-left">
+      <div class="product-image-card">
+        <span class="product-badge" id="detailBadge">NEW</span>
+        <div class="product-main-image" id="detailImage"></div>
+      </div>
     </div>
 
-    <div class="product-details">
+    <div class="product-right">
 
-      <span class="tag">Premium Kids Fashion</span>
+      <span class="product-label">Premium Fashion</span>
 
       <h1 id="detailName">Product Name</h1>
 
-      <p id="detailPrice" class="price">₹0</p>
+      <div class="rating-line">
+        <span>★★★★★</span>
+        <b id="detailRating">4.8</b>
+        <small>Customer Rating</small>
+      </div>
 
-      <p class="description">
-        Soft, stylish and comfortable clothing designed for kids and girls.
-        Perfect for daily wear, outings and colourful moments.
+      <div class="price-line">
+        <strong id="detailPrice">₹0</strong>
+        <span id="detailMrp"></span>
+        <b id="detailDiscount"></b>
+      </div>
+
+      <p class="tax-text">Inclusive of all taxes</p>
+
+      <p class="desc" id="detailDescription">
+        Premium quality product from The Mad Colours.
       </p>
 
-      <div class="size-box">
-        <h4>Select Size</h4>
-
-        <div class="sizes">
-          <button>1-2Y</button>
-          <button>3-5Y</button>
-          <button>6-8Y</button>
-          <button>9-13Y</button>
-          <button>Big Girls</button>
-        </div>
+      <div class="highlight-grid">
+        <div>💎 Premium Quality</div>
+        <div>🚚 Fast Delivery</div>
+        <div>🔒 Secure Shopping</div>
+        <div>🎥 Video Shopping</div>
       </div>
 
-      <div class="quantity-box">
-        <h4>Quantity</h4>
+      <div class="option-box">
+        <div class="option-title">
+          <h3>Select Size</h3>
+          <span>Size Guide</span>
+        </div>
+        <div class="sizes" id="sizesBox"></div>
+      </div>
 
+      <div class="qty-box">
+        <h3>Quantity</h3>
         <div class="qty-control">
-          <button id="minusBtn">−</button>
+          <button id="minusBtn" type="button">−</button>
           <span id="qtyText">1</span>
-          <button id="plusBtn">+</button>
+          <button id="plusBtn" type="button">+</button>
         </div>
       </div>
 
-      <div class="details-actions">
-        <button id="addCartBtn">ADD TO CART</button>
-        <button id="wishBtn" class="outline">♡ WISHLIST</button>
+      <div class="action-row">
+        <button id="addCartBtn" type="button" class="cart-btn-main">Add To Cart</button>
+        <button id="buyNowBtn" type="button" class="buy-btn-main">Buy Now</button>
       </div>
 
-      <button class="back-btn" onclick="location.href='homepage.html'">
-        ← Back to Homepage
-      </button>
+      <button id="wishBtn" type="button" class="wish-btn-main">♡ Add To Wishlist</button>
+
+      <div class="delivery-box">
+        <h3>Deliver To</h3>
+        <p>Gurugram, Haryana</p>
+        <span>Fast delivery available on selected orders</span>
+      </div>
 
     </div>
 
   </section>
 
+  <section class="info-section">
+    <div class="info-card">
+      <h3>Product Details</h3>
+      <p id="extraDescription">Premium product from The Mad Colours collection.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Care Instructions</h3>
+      <p>Gentle wash recommended. Keep away from harsh chemicals and direct heat.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Why You’ll Love It</h3>
+      <p>Comfortable fit, premium look and unique design for everyday confidence.</p>
+    </div>
+  </section>
+
+  <section class="reviews-section">
+    <div class="section-heading">
+      <span>Customer Love</span>
+      <h2>Product Reviews</h2>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <strong>★★★★★</strong>
+        <p>“The fabric quality feels really soft and premium.”</p>
+        <h4>Priya Sharma</h4>
+      </div>
+
+      <div class="review-card">
+        <strong>★★★★★</strong>
+        <p>“Loved the fitting, packaging and overall experience.”</p>
+        <h4>Neha Malik</h4>
+      </div>
+
+      <div class="review-card">
+        <strong>★★★★☆</strong>
+        <p>“Unique collection and very good customer support.”</p>
+        <h4>Rohan Khurana</h4>
+      </div>
+    </div>
+  </section>
+  <section class="related-products-section">
+  <div class="section-heading">
+    <span>You May Also Like</span>
+    <h2>Related Products</h2>
+  </div>
+
+  <div class="related-products-grid" id="relatedProducts">
+    <p class="related-loading">Loading related products...</p>
+  </div>
+</section>
+
 </main>
 
 <script src="product-details.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Track Order | The Mad Colours</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="track-order.css" />
+</head>
+<body>
+
+  <header class="track-header">
+    <div>
+      <h1>THE MAD COLOURS</h1>
+      <p>Track Your Order</p>
+    </div>
+
+    <a href="homepage.html">← Back to Website</a>
+  </header>
+
+  <main class="track-container">
+
+    <section class="track-hero">
+      <span>Order Tracking</span>
+      <h2>Track Your Order Status</h2>
+      <p>Enter your phone number or email to check your latest order status.</p>
+
+      <form id="trackForm" class="track-form">
+        <input type="text" id="trackInput" placeholder="Enter phone number or email" required />
+        <button type="submit">Track Order</button>
+      </form>
+    </section>
+
+    <section id="trackResult" class="track-result">
+      <p class="empty-text">Your order details will appear here.</p>
+    </section>
+
+  </main>
+
+  <script src="track-order.js"></script>
+</body>
+</html>

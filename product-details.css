@@ -1,150 +1,722 @@
-.details-page{
-  min-height:calc(100vh - 90px);
-  padding:70px 8%;
-  background:#120405;
+:root {
+  --gold: #d8b46a;
+  --gold2: #ffe08a;
+  --bg: #050505;
+  --card: #0d0d0d;
+  --border: rgba(255,255,255,.13);
+  --muted: #bdbdbd;
 }
 
-.details-card{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
-  background:#1d0a0c;
-  border:1px solid rgba(212,168,95,.15);
-  border-radius:34px;
-  padding:40px;
+body {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(216,180,106,.10), transparent 28%),
+    radial-gradient(circle at 90% 30%, rgba(255,224,138,.07), transparent 24%),
+    #050505;
+  color: #fff;
 }
 
-.product-preview{
-  background:#250405;
-  border-radius:30px;
-  padding:24px;
+.product-page {
+  width: min(1280px, 92%);
+  margin: auto;
+  padding: 36px 0 80px;
 }
 
-.detail-image{
-  height:560px;
-  border-radius:26px;
-  background-size:cover;
-  background-position:center;
+.back-btn {
+  border: 1px solid var(--border);
+  background: #0b0b0b;
+  color: var(--gold2);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  margin-bottom: 24px;
 }
 
-.product-details .tag{
-  color:#d4a85f;
-  letter-spacing:3px;
-  font-size:12px;
-  text-transform:uppercase;
+.product-main-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: stretch;
 }
 
-.product-details h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:62px;
-  line-height:1;
-  margin:18px 0;
+.product-image-card,
+.product-right,
+.info-card,
+.review-card {
+  background: linear-gradient(145deg, #111, #050505);
+  border: 1px solid var(--border);
+  border-radius: 34px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
 }
 
-.price{
-  color:#d4a85f;
-  font-size:28px;
-  font-weight:700;
-  margin-bottom:18px;
+.product-image-card {
+  position: sticky;
+  top: 105px;
+  min-height: 650px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.description{
-  color:#cab7ab;
-  line-height:1.8;
-  margin-bottom:28px;
+.product-main-image {
+  width: 100%;
+  height: 590px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: .45s ease;
 }
 
-.size-box h4,
-.quantity-box h4{
-  margin-bottom:12px;
-  color:#f5f3f1;
+.product-image-card:hover .product-main-image {
+  transform: scale(1.04);
 }
 
-.sizes{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:26px;
+.product-badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  z-index: 5;
 }
 
-.sizes button{
-  padding:11px 18px;
-  border-radius:999px;
-  border:1px solid rgba(212,168,95,.25);
-  background:#2b1113;
-  color:white;
-  cursor:pointer;
+.product-right {
+  padding: 34px;
 }
 
-.sizes button.active{
-  background:#d4a85f;
-  color:#120405;
-  font-weight:700;
+.product-label {
+  display: inline-block;
+  color: var(--gold2);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 18px;
 }
 
-.qty-control{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  margin-bottom:30px;
+.product-right h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: .95;
+  margin-bottom: 18px;
 }
 
-.qty-control button{
-  width:38px;
-  height:38px;
-  border:none;
-  border-radius:50%;
-  background:#d4a85f;
-  color:#120405;
-  font-size:22px;
-  cursor:pointer;
+.rating-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold2);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
 }
 
-.qty-control span{
-  font-size:20px;
+.rating-line small {
+  color: var(--muted);
 }
 
-.details-actions{
-  display:flex;
-  gap:14px;
-  margin-bottom:20px;
+.price-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
-.details-actions button{
-  flex:1;
-  padding:16px;
-  border:none;
-  border-radius:999px;
-  background:linear-gradient(135deg,#d6b56f,#b9822d);
-  font-weight:800;
-  cursor:pointer;
+.price-line strong {
+  color: var(--gold2);
+  font-size: 38px;
 }
 
-.details-actions .outline{
-  background:transparent;
-  border:1px solid rgba(212,168,95,.45);
-  color:white;
+.price-line span {
+  color: #8f8f8f;
+  text-decoration: line-through;
+  font-size: 18px;
 }
 
-.back-btn{
-  background:none;
-  border:none;
-  color:#d4a85f;
-  cursor:pointer;
-  font-size:14px;
+.price-line b {
+  color: #70ff93;
+  font-size: 14px;
 }
 
-@media(max-width:900px){
-  .details-card{
-    grid-template-columns:1fr;
+.tax-text {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.desc {
+  color: #ddd;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.highlight-grid div {
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 18px;
+  color: #eee;
+  font-weight: 700;
+}
+
+.option-box,
+.qty-box,
+.delivery-box {
+  margin-bottom: 26px;
+}
+
+.option-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.option-title h3,
+.qty-box h3,
+.delivery-box h3 {
+  font-size: 16px;
+}
+
+.option-title span {
+  color: var(--gold2);
+  font-size: 13px;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sizes button {
+  min-width: 54px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #111;
+  color: #fff;
+  font-weight: 900;
+}
+
+.sizes button.active,
+.sizes button:hover {
+  background: var(--gold2);
+  color: #000;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.qty-control button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gold2);
+  color: #000;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.qty-control span {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.cart-btn-main,
+.buy-btn-main,
+.wish-btn-main {
+  height: 56px;
+  border-radius: 999px;
+  font-weight: 900;
+  border: none;
+  transition: .3s;
+}
+
+.cart-btn-main {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+}
+
+.buy-btn-main {
+  background: #fff;
+  color: #000;
+}
+
+.wish-btn-main {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold2);
+  margin-bottom: 26px;
+}
+
+.cart-btn-main:hover,
+.buy-btn-main:hover,
+.wish-btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 35px rgba(216,180,106,.18);
+}
+
+.delivery-box {
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 22px;
+}
+
+.delivery-box p {
+  color: #fff;
+  margin: 8px 0;
+}
+
+.delivery-box span {
+  color: var(--gold2);
+}
+
+.info-section {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.info-card {
+  padding: 26px;
+}
+
+.info-card h3 {
+  color: var(--gold2);
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.reviews-section {
+  margin-top: 70px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-heading span {
+  color: var(--gold2);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 56px;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.review-card {
+  padding: 26px;
+  transition: .35s;
+}
+
+.review-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 55px rgba(216,180,106,.14);
+}
+
+.review-card strong {
+  color: var(--gold2);
+}
+
+.review-card p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 16px 0;
+}
+
+.review-card h4 {
+  color: #fff;
+}
+
+@media (max-width: 950px) {
+  .product-main-card,
+  .info-section,
+  .review-grid {
+    grid-template-columns: 1fr;
   }
 
-  .detail-image{
-    height:420px;
+  .product-image-card {
+    position: static;
+    min-height: 430px;
   }
 
-  .product-details h1{
-    font-size:44px;
+  .product-main-image {
+    height: 380px;
   }
+
+  .product-right {
+    padding: 26px;
+  }
+
+  .highlight-grid,
+  .action-row {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 44px;
+  }
+}
+
+.product-image-card{
+  background:
+  radial-gradient(circle at top left,
+  rgba(216,180,106,.12),
+  transparent 30%),
+  #0b0b0b;
+
+  box-shadow:
+  0 35px 90px rgba(0,0,0,.45),
+  inset 0 0 60px rgba(216,180,106,.05);
+}
+
+.product-right h1{
+  letter-spacing:-1px;
+  text-shadow:
+  0 10px 35px rgba(216,180,106,.15);
+}
+
+.price-line{
+  padding:16px 0;
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.price-line strong{
+  font-size:44px;
+}
+
+.cart-btn-main{
+  box-shadow:
+  0 18px 40px rgba(216,180,106,.25);
+}
+
+.cart-btn-main:hover,
+.buy-btn-main:hover{
+  transform:translateY(-4px);
+}
+
+.review-card{
+  position:relative;
+  overflow:hidden;
+}
+
+.review-card::before{
+  content:"";
+  position:absolute;
+  top:-150%;
+  left:-40%;
+  width:60%;
+  height:300%;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.08),
+    transparent
+  );
+  transform:rotate(25deg);
+  transition:.9s;
+}
+
+.review-card:hover::before{
+  left:140%;
+}
+
+/* RELATED PRODUCTS SECTION */
+.related-products-section {
+  margin-top: 75px;
+}
+
+.related-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.related-product-card {
+  background: linear-gradient(145deg, #111, #050505);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .35s ease;
+}
+
+.related-product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 55px rgba(216,180,106,.14);
+}
+
+.related-img {
+  height: 260px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #0b0b0b;
+}
+
+.related-content {
+  padding: 20px;
+}
+
+.related-rating {
+  color: var(--gold2);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.related-content h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.related-price {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.related-price strong {
+  color: var(--gold2);
+  font-size: 18px;
+}
+
+.related-price span {
+  color: #888;
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+.related-loading {
+  grid-column: 1/-1;
+  text-align: center;
+  color: var(--gold2);
+  padding: 40px;
+}
+
+@media (max-width: 900px) {
+  .related-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .related-products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.breadcrumb span {
+  color: var(--gold2);
+  margin: 0 8px;
+}
+
+.breadcrumb b {
+  color: #fff;
+}
+
+/* =========================
+   PRODUCT PAGE PREMIUM PACK
+========================= */
+
+/* IMAGE ZOOM */
+
+.main-image-box{
+    overflow:hidden;
+}
+
+.detail-image img{
+    transition:transform .5s ease;
+    cursor:zoom-in;
+}
+
+.main-image-box:hover .detail-image img{
+    transform:scale(1.12);
+}
+
+/* PRODUCT NAME */
+
+#detailName{
+    font-size:52px;
+    line-height:1;
+    margin:15px 0;
+    font-family:'Cormorant Garamond',serif;
+}
+
+/* PRICE SECTION */
+
+#detailPrice{
+    font-size:56px;
+    font-weight:800;
+    color:#f4d27a;
+}
+
+#detailMrp{
+    opacity:.5;
+    text-decoration:line-through;
+}
+
+#detailDiscount{
+    color:#22c55e;
+    font-weight:800;
+}
+
+/* BUTTON HOVER */
+
+#addCartBtn,
+.buy-now-btn,
+.cart-btn-main,
+.buy-btn-main{
+    transition:.35s ease;
+}
+
+#addCartBtn:hover,
+.cart-btn-main:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px rgba(212,175,55,.25);
+}
+
+.buy-now-btn:hover,
+.buy-btn-main:hover{
+    transform:translateY(-4px);
+}
+
+/* TRUST CARDS */
+
+.trust-card,
+.highlight-grid div{
+    background:#111;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:18px;
+    transition:.3s;
+}
+
+.trust-card:hover,
+.highlight-grid div:hover{
+    transform:translateY(-6px);
+    border-color:#d4af37;
+    color:#f4d27a;
+}
+
+/* REVIEW CARDS */
+
+.review-card{
+    position:relative;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.review-card::before{
+    content:"";
+    position:absolute;
+    top:-150%;
+    left:-40%;
+    width:60%;
+    height:300%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.08),
+        transparent
+    );
+    transform:rotate(25deg);
+    transition:.9s;
+}
+
+.review-card:hover::before{
+    left:140%;
+}
+
+.review-card:hover{
+    transform:translateY(-8px);
+    border-color:#d4af37;
+}
+
+/* RELATED PRODUCTS */
+
+.related-product-card{
+    transition:.4s;
+    overflow:hidden;
+}
+
+.related-product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 25px 55px rgba(212,175,55,.15);
+}
+
+.related-product-card:hover .related-img{
+    transform:scale(1.08);
+}
+
+.related-img{
+    transition:.5s ease;
+}
+
+/* DELIVERY BOX */
+
+.delivery-box{
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.03),
+        rgba(255,255,255,.01)
+    );
+    border:1px solid rgba(255,255,255,.08);
+}
+
+/* SECTION HEADINGS */
+
+.section-heading h2{
+    text-shadow:
+    0 10px 35px rgba(212,175,55,.12);
 }

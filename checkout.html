@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Checkout | The Mad Colours</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+
+  <header class="checkout-navbar">
+    <div class="brand" onclick="location.href='homepage.html'">
+      <h1>THE MAD COLOURS</h1>
+      <p>THE COLOURS WITH MADNESS</p>
+    </div>
+
+    <a href="homepage.html">← Continue Shopping</a>
+  </header>
+
+  <main class="checkout-page">
+
+    <section class="checkout-form-card">
+      <span class="section-tag">Secure Checkout</span>
+      <h2>Delivery Details</h2>
+
+      <form id="checkoutForm">
+        <div class="input-row">
+          <input type="text" id="name" placeholder="Full Name" required>
+          <input type="tel" id="phone" placeholder="Phone Number" required>
+        </div>
+
+        <input type="email" id="email" placeholder="Email Address">
+
+        <textarea id="address" placeholder="Complete Address" required></textarea>
+
+        <div class="input-row">
+          <input type="text" id="city" placeholder="City" required>
+          <input type="text" id="state" placeholder="State" required>
+        </div>
+
+        <input type="text" id="pincode" placeholder="Pincode" required>
+
+        <h3>Payment Method</h3>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" value="COD" checked>
+          <div>
+            <strong>Cash on Delivery</strong>
+            <small>Pay when your order arrives</small>
+          </div>
+        </label>
+        <label class="payment-option">
+  <input type="radio" name="payment" value="RAZORPAY">
+  <div>
+    <strong>Online Payment</strong>
+    <small>Pay securely using UPI / Cards / Net Banking</small>
+  </div>
+</label>
+
+        <button type="submit" class="place-order-btn">
+          Place Order →
+        </button>
+      </form>
+    </section>
+
+    <section class="order-summary-card">
+      <span class="section-tag">Your Bag</span>
+      <h2>Order Summary</h2>
+
+      <div id="checkoutItems" class="checkout-items">
+        <p class="empty-cart">Loading cart...</p>
+      </div>
+
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <strong id="subtotalAmount">₹0</strong>
+      </div>
+
+      <div class="summary-line">
+        <span>Shipping</span>
+        <strong class="free">FREE</strong>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <strong id="checkoutTotal">₹0</strong>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>

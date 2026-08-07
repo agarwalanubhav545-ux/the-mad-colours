@@ -82,10 +82,9 @@ function renderProducts(products){
     const liked = wishlist.some(item => item.name === product.name);
 
     return `
-      <div class="product-card">
+      <div class="product-card" onclick="openProductDetails('${product._id}')">
         <div class="product-image" style="background-image:url('${product.image}')">
-          <button class="wishlist-btn ${liked ? "active" : ""}" onclick="toggleWishlist(${index})">
-            ${liked ? "♥" : "♡"}
+          <button class="wishlist-btn ${liked ? "active" : ""}"onclick="event.stopPropagation(); toggleWishlist(${index})"
           </button>
         </div>
 
@@ -102,7 +101,7 @@ function renderProducts(products){
             <span class="discount">${off}% OFF</span>
           </div>
 
-          <button class="cart-btn-product" onclick="addToCart(${index})">
+          <button class="cart-btn-product"onclick="event.stopPropagation(); addToCart(${index})">
             ADD TO BAG
           </button>
         </div>
@@ -270,3 +269,8 @@ function updateCounts(){
 
 loadProducts();
 updateCounts();
+
+function openProductDetails(id){
+  localStorage.setItem("selectedProductId", id);
+  window.location.href = "product-details.html";
+}
